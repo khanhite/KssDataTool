@@ -138,7 +138,7 @@ Mở **Cài đặt** trên giao diện chính để thiết lập cách xử lý
   - *Bỏ qua dòng trùng hoàn toàn*: Các dòng trùng trong dữ liệu sẽ bị bỏ qua khi gộp file.
   - *Kiểm tra trùng theo cột khóa (chọn cột khi bắt đầu)*: Bật chức năng xử lý dữ liệu trùng lặp theo tiêu chí tự chọn (Thông thường là các cột dữ liệu). Ví dụ: Tôi có file dữ liệu như mô tả dưới đây
 
-| STT | Họ và tên | Ngày sinh | Giới tính |
+| <div style="width:15%">STT</div> | Họ và tên | Ngày sinh | Giới tính |
 |---|---|---|---|
 | 1 | Nguyễn Văn A | 12/03/1982 | Nam
 | 2 | Phạm Văn B| 12/09/1972 | Nam
