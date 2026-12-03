@@ -138,12 +138,13 @@ Mở **Cài đặt** trên giao diện chính để thiết lập cách xử lý
   - *Bỏ qua dòng trùng hoàn toàn*: Các dòng trùng trong dữ liệu sẽ bị bỏ qua khi gộp file.
   - *Kiểm tra trùng theo cột khóa (chọn cột khi bắt đầu)*: Bật chức năng xử lý dữ liệu trùng lặp theo tiêu chí tự chọn (Thông thường là các cột dữ liệu). Ví dụ: Tôi có file dữ liệu như mô tả dưới đây
 
-| <div style="width:15%">STT</div> | Họ và tên | Ngày sinh | Giới tính |
+| STT | Họ và tên | Ngày sinh | Giới tính |
 |---|---|---|---|
 | 1 | Nguyễn Văn A | 12/03/1982 | Nam
 | 2 | Phạm Văn B| 12/09/1972 | Nam
 | 3 | Hoàng Thị C| 04/06/1981| Nữ
-| 4 | Đinh Văn D | 12/09/1972 | Nam
+| 4 | Đinh Văn D | 12/09/1972 | Nam |
+
 Khi chọn cột `Giới tính` dữ liệu trùng sẽ là các dòng có STT là 1,2,4. Nếu chọn 2 cột `Giới tính` và `Ngày sinh` thì dữ liệu trùng sẽ là các dòng có STT là 2,4.
 
 Khi chọn kiểm tra trùng theo cột khóa, cấu hình gồm:
