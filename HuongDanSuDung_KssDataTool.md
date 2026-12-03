@@ -1,4 +1,6 @@
-## **Công cụ gộp và phân tích dữ liệu -  KSS DATA TOOL Phiên bản 2.3**
+## **Công cụ gộp và phân tích dữ liệu -  KSS DATA TOOL Phiên bản 2.3.1**
+
+## *** Tác giả đang cập nhật, hoàn thiện hướng dẫn sử dụng ***
 
 ## 1. Giới thiệu
 
@@ -28,7 +30,7 @@
 
 ## 3. Giao diện chính – MainForm
 
-![Hình 1. Giao diện chính KssDataTool v2.3](AnhGiaoDien/1-MainLayout.png)
+![Hình 1. Giao diện chính KssDataTool v2.3.1](AnhGiaoDien/1-MainLayout.png)
 
 Giao diện chính được chia thành bốn khu vực:
 
@@ -54,7 +56,7 @@ Bảng danh sách thể hiện thông tin các tệp/Sheet được phát hiện
 | Sheet | Tên Sheet được đọc |
 | Số dòng | Số dòng dữ liệu dự kiến |
 | Trạng thái | Trạng thái kiểm tra tiêu đề/đọc tệp |
-| Thêm cột | Cột tùy chọn -> được `checked` sẽ nhập cho phép chèn thêm cột vào đầu (hoặc cuối) của dữ liệu |
+| Thêm cột | Cột tùy chọn -> được `checked` công cụ sẽ cho phép người dùng nhập giá trị vào một cột được chèn thêm vào vị trí đầu tiên hoặc cuối cùng của file dữ liệu sau khi gộp. Tên cột và chọn vị trí mô tả tại mục `3.2 Khu vực 2` |
 | Thông báo lỗi | Mô tả lỗi nếu tệp hoặc Sheet không xử lý được |
 
 Các nút thao tác:
@@ -65,23 +67,26 @@ Các nút thao tác:
 
 Phần thông tin phía dưới cho biết số tệp/Sheet đã chọn và tổng số dòng dự kiến.
 
-### 3.3. Khu vực 2 – Chọn đích lưu trữ và cấu hình
+### 3.2. Khu vực 2 – Chọn đích lưu trữ và cấu hình
 
 Cho phép lựa chọn nơi lưu dữ liệu sau khi gộp:
 
-- **Lưu vào Database (.db):** Lưu dữ liệu vào cơ sở dữ liệu SQLite. Nút **Chọn file** -> Chọn nơi lưu file .db sau khi gộp.
-  - Nút **Phân tích dữ liệu**: Mở cửa sổ làm việc với cơ sở dữ liệu SQLite để thực hiện truy vấn và phân tích. Nhấn nút `Chọn file` để chọn đúng file cơ sở dữ liệu .db cần phân tích.
+- **Lưu vào Database (.db):** Lưu dữ liệu vào cơ sở dữ liệu SQLite. Nút **Chọn file** -> Chọn nơi lưu file `.db` sau khi gộp.
+  - Nút **Phân tích dữ liệu**: Mở cửa sổ làm việc với cơ sở dữ liệu SQLite để thực hiện truy vấn và phân tích. Nhấn nút `Chọn file` để chọn đúng file cơ sở dữ liệu .db cần phân tích *(Chi tiết hướng dẫn tại mục **fdf**)*
   - *Tên bảng*: Đặt tên bảng sau khi gộp.
   - Nếu bảng đã tồn tại: 
     - *Thêm dữ liệu vào bảng hiện có (Append)*: Nếu bạn chọn 1 file .db đã có trước đó, chức năng này sẽ chèn thêm dữ liệu chuẩn bị gộp vào file .db đó.
-    - *Xóa dữ liệu trong bảng rồi nhập lại (Replace Data)*: xóa toàn bộ dữ liệu trong bảng của file .db đã chọn và nhập lại mới.
+    - *Xóa dữ liệu trong bảng rồi nhập lại (Replace Data)*: Xóa toàn bộ dữ liệu trong bảng của file .db đã chọn và nhập lại mới.
     - *Tạo bảng mới*: Gộp dữ liệu vào bảng mới.
     - *Tạo bảng với tên khác*: Gộp dữ liệu vào bảng với tên khác không trùng với bảng hiện tại.
 - **Lưu vào file Excel (.xlsx / .xls):** Xuất dữ liệu ra tệp Excel theo định dạng được hỗ trợ.
   - *Chọn file*: Chọn nơi lưu file excel sau khi gộp. 
-  - *Định dạng*: Xuất dữ liệu ra tệp Excel (.xlsx hoặc .xls) và tệp .csv hỗ trợ UTF-8.
+  - *Định dạng*: Xuất dữ liệu ra tệp Excel `(.xlsx hoặc .xls)` hoặc tệp `.csv` hỗ trợ UTF-8.
   - *Sheet đầu ra*: Đặt tên sheet của file excel sau khi gộp.
-- Có thể bật tùy chọn tự tạo Sheet nếu cần.
+  - *Tự tạo tên sheet nếu cần*: Check chọn để bật chức năng tự đặt tên Sheet cho file sau khi gộp.
+  - *Gộp thành nhiều Sheet*: Check chọn để gộp thành một file Excel với nhiều Sheet.
+  - *Tên cột bổ sung*: Nhập tên cột bổ sung.
+  - *Vị trí cột bổ sung*: Chọn vị trí của cột `đầu tiên` hoặc `cuối cùng`
 
 ### 3.4. Khu vực 3 – Tiến trình xử lý
 
@@ -122,20 +127,33 @@ Các nút phía dưới:
 
 ## 4. Cấu hình nâng cao
 
-![Hình 2. Cửa sổ Cài đặt – Cấu hình nâng cao](KssDataTool_v2.1_HuongDan_assets/2.png)
+![Hình 2. Cửa sổ Cài đặt – Cấu hình nâng cao](AnhGiaoDien/2-CaiDatNangCao.png)
 
 Mở **Cài đặt** trên giao diện chính để thiết lập cách xử lý dữ liệu.
 
 ### 4.1. Xử lý trùng lặp
 
-Tùy chọn **Xử lý trùng lặp** quyết định cách chương trình xử lý các dòng trùng. Các lựa chọn cụ thể phụ thuộc phiên bản triển khai; cần đọc mô tả hiển thị ngay trong hộp thoại trước khi chạy.
+- Tùy chọn **Xử lý trùng lặp** quyết định cách chương trình xử lý các dòng trùng. Các lựa chọn cụ thể phụ thuộc phiên bản triển khai; cần đọc mô tả hiển thị ngay trong hộp thoại trước khi chạy.
+  - *Không kiểm tra trùng*: Tắt chức năng xử lý dữ liệu trùng lặp.
+  - *Bỏ qua dòng trùng hoàn toàn*: Các dòng trùng trong dữ liệu sẽ bị bỏ qua khi gộp file.
+  - *Kiểm tra trùng theo cột khóa (chọn cột khi bắt đầu)*: Bật chức năng xử lý dữ liệu trùng lặp theo tiêu chí tự chọn (Thông thường là các cột dữ liệu). Ví dụ: Tôi có file dữ liệu như mô tả dưới đây
+
+| STT | Họ và tên | Ngày sinh | Giới tính |
+|---|---|---|---|
+| 1 | Nguyễn Văn A | 12/03/1982 | Nam
+| 2 | Phạm Văn B| 12/09/1972 | Nam
+| 3 | Hoàng Thị C| 04/06/1981| Nữ
+| 4 | Đinh Văn D | 12/09/1972 | Nam
+Khi chọn cột `Giới tính` dữ liệu trùng sẽ là các dòng có STT là 1,2,4. Nếu chọn 2 cột `Giới tính` và `Ngày sinh` thì dữ liệu trùng sẽ là các dòng có STT là 2,4.
 
 Khi chọn kiểm tra trùng theo cột khóa, cấu hình gồm:
 
 - **Tên cột ghi chú:** Tên cột dùng để ghi kết quả kiểm tra, ví dụ `GhiChuTrung`.
-- **Khóa rỗng:** Cách xử lý các dòng không có giá trị khóa.
+- **Khóa rỗng:** Cách công cụ xử lý dữ liệu khi chọn giá trị khóa.
+  - *Ghi chú riêng KHÓA RỖNG*: Công cụ sẽ thêm giá trị vào cột `Ghi chu1` để phân biệt khi chọn giá trị khóa.
+  - *Để trống ô ghi chú*: Công cụ sẽ để trống giá trị trong cột `Ghi chú`.
 - **Đánh dấu tất cả dòng thuộc nhóm trùng:** Ghi nhận tất cả các dòng thuộc cùng nhóm trùng.
-- **Sắp xếp tăng dần theo cột khóa:** Sắp xếp kết quả theo khóa.
+- **Sắp xếp tăng dần theo cột khóa:** Sắp xếp kết quả tăng dần theo các cột khóa.
 - **Giữ thứ tự ổn định khi khóa bằng nhau:** Giữ thứ tự tương đối của các dòng có cùng khóa.
 - **Phân biệt chữ hoa/chữ thường:** Quy định `abc` và `ABC` có được coi là khác nhau hay không.
 - **Ghi “Không trùng” cho dòng không trùng:** Ghi trạng thái cho cả dòng không thuộc nhóm trùng.
@@ -144,7 +162,9 @@ Khi chọn kiểm tra trùng theo cột khóa, cấu hình gồm:
 
 ### 4.2. Xử lý dữ liệu
 
-- **Chỉ lấy các dòng có dữ liệu:** Bỏ qua các dòng hoàn toàn trống.
+- **Gộp tất cả dữ liệu:** Gộp tất cả dữ liệu (kể cả dòng trống).
+- **Chỉ lấy các dòng có dữ liệu:** Chỉ gộp các dòng có dữ liệu và bỏ qua các dòng hoàn toàn trống.
+- **Bỏ qua dòng trống hoàn toàn:** 
 - **Chiến lược cột:**  
   - *Hợp nhất tất cả cột (cột thiếu để trống):* Tập hợp các cột xuất hiện ở các tệp/Sheet. Dòng nguồn nào không có cột tương ứng sẽ để trống ở cột đó.
   - Nếu có chiến lược khác, lựa chọn theo yêu cầu thống kê và cấu trúc dữ liệu thực tế.
